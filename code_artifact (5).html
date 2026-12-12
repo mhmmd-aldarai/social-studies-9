@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص الدراسات الاجتماعية للصف التاسع - الفصل الدراسي الأول</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        omanRed: '#DB161B',
+                        omanGreen: '#008000',
+                        royalNavy: '#0f172a',
+                        goldAccent: '#d97706',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تنسيقات إضافية للطباعة والتمرير السلس */
+        html {
+            scroll-behavior: smooth;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .tab-content {
+                display: block !important;
+                page-break-after: always;
+            }
+            .shadow-lg, .shadow-md, .shadow-xl {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- الشريط العلوي (الهيدر) -->
+    <header class="bg-gradient-to-l from-slate-900 via-emerald-950 to-slate-900 text-white shadow-xl sticky top-0 z-50 border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-4 text-center md:text-right">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-900 font-black text-2xl shadow-lg shrink-0">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-center md:justify-start gap-2">
+                            <span class="text-xs font-bold bg-emerald-600/80 text-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-400/30">سلطنة عُمان • الصف التاسع</span>
+                            <span class="text-xs font-bold bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-400/30">الفصل الدراسي الأول</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1 text-white">الملخص الشامل للدراسات الاجتماعية (المقرر فقط)</h1>
+                        <p class="text-xs text-slate-300 mt-0.5">مستخلص من سلسلة "من أجلك طالبتي" • إعداد أ. سمراء الزدجالي (بعد حذف الدروس الملغاة)</p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم السريع -->
+                <div class="flex flex-wrap items-center justify-center gap-2 no-print">
+                    <button onclick="togglePomodoroWidget()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold transition shadow-md flex items-center gap-1.5 border border-rose-400/30">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <span>مؤقت بومودورو</span>
+                    </button>
+                    <button onclick="showAllSections()" id="btn-show-all" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>عرض الكل</span>
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-bold transition shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i>
+                        <span>طباعة / PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التنقل بين الوحدات والملاحق -->
+            <nav class="mt-4 pt-3 border-t border-slate-700/70 flex flex-wrap justify-center md:justify-start gap-2 no-print" id="nav-tabs">
+                <button onclick="switchTab('unit1')" data-tab="unit1" class="nav-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-900 shadow">
+                    <i class="fa-solid fa-users ml-1"></i> الوحدة ١: السكان (١ و ٤)
+                </button>
+                <button onclick="switchTab('unit2')" data-tab="unit2" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-compass ml-1"></i> الوحدة ٢: شرقي أفريقيا (١ و ٢)
+                </button>
+                <button onclick="switchTab('unit3')" data-tab="unit3" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-globe ml-1"></i> الوحدة ٣: المحيط الإسلامي والعالمي
+                </button>
+                <button onclick="switchTab('dates')" data-tab="dates" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-calendar-days ml-1"></i> ملحق التواريخ
+                </button>
+                <button onclick="switchTab('definitions')" data-tab="definitions" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-book-open ml-1"></i> معجم التعاريف الشامل
+                </button>
+                <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-file-pen ml-1"></i> أسئلة متوقعة للاختبار
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- تنبيه الدروس المحذوفة -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-rose-50 border-r-4 border-rose-600 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-filter-circle-xmark text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-extrabold text-rose-900">تنويه هام حول الدروس المحذوفة (تم استبعادها بالكامل من هذا الملخص):</h2>
+                    <p class="text-xs sm:text-sm text-rose-800 mt-1">
+                        تم حذف <span class="font-bold underline">الدرس الثاني (بنية السكان)</span> و<span class="font-bold underline">الدرس الثالث (الهرم السكاني)</span> من الوحدة الأولى، كما تم حذف <span class="font-bold underline">الدرس الثالث (التواصل العماني مع شرقي أفريقيا)</span> من الوحدة الثانية. جميع الصور والرسوم البيانية أدناه موثقة بأرقام صفحاتها في الملخص الأصلي.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- ========================================================= -->
+        <!-- الوحدة الأولى: الدراسات السكانية (الدرس الأول والدرس الرابع) -->
+        <!-- ========================================================= -->
+        <section id="unit1" class="tab-content space-y-8">
+            <div class="bg-gradient-to-l from-emerald-800 to-teal-700 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">الوحدة الأولى</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">جغرافية السكان</h2>
+                    <p class="text-sm text-emerald-100 mt-1">تشمل: الدرس الأول (البيانات السكانية ومصادرها) والدرس الرابع (النمو السكاني والكثافة السكانية)</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center shrink-0">
+                    <span class="block text-xs text-emerald-200">الصفحات في الملخص</span>
+                    <span class="text-lg font-extrabold">ص 2 - 3 & ص 17 - 30</span>
+                </div>
+            </div>
+
+            <!-- الدرس الأول: البيانات السكانية ومصادرها -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-900 flex items-center justify-center font-black text-sm">١</span>
+                        الدرس الأول: البيانات السكانية ومصادرها
+                    </h3>
+                    <span class="text-xs bg-slate-700 text-amber-300 px-3 py-1 rounded-full font-bold">صفحة 2 - 3</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- مفهوم جغرافية السكان ومجالاتها -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+                            <h4 class="text-base font-extrabold text-emerald-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-book-bookmark text-emerald-600"></i> مفهوم جغرافية السكان:
+                            </h4>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                                أحد فروع علم الجغرافيا، وهو العلم الذي يهتم بدراسة <span class="font-bold text-emerald-800">حجم السكان وخصائصهم</span> من حيث البنى العمرية والنوعية والاقتصادية والاجتماعية، ونمو السكان وتوزيعهم.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-emerald-200/80">
+                                <h5 class="text-sm font-extrabold text-emerald-900 mb-2">مجالات جغرافية السكان:</h5>
+                                <div class="grid grid-cols-3 gap-2 text-center">
+                                    <div class="bg-white p-2.5 rounded-xl border border-emerald-200 font-bold text-emerald-800 text-xs sm:text-sm shadow-sm">١. عدد السكان</div>
+                                    <div class="bg-white p-2.5 rounded-xl border border-emerald-200 font-bold text-emerald-800 text-xs sm:text-sm shadow-sm">٢. بنية السكان</div>
+                                    <div class="bg-white p-2.5 rounded-xl border border-emerald-200 font-bold text-emerald-800 text-xs sm:text-sm shadow-sm">٣. كثافة السكان</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- رسم بياني توضيحي للتعداد السكاني في السلطنة -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500 block mb-2 text-center">رسم بياني: تطور التعداد السكاني في سلطنة عُمان</span>
+                                <div class="space-y-2.5 mt-3">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span>1995م</span><span class="text-emerald-700">1,753,981 نسمة</span></div>
+                                        <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-emerald-500 h-3 rounded-full" style="width: 57%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span>2003م</span><span class="text-emerald-700">2,213,403 نسمة</span></div>
+                                        <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-emerald-600 h-3 rounded-full" style="width: 72%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span>2005م</span><span class="text-emerald-700">2,870,000 نسمة</span></div>
+                                        <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-teal-600 h-3 rounded-full" style="width: 93%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1"><span>2011م</span><span class="text-emerald-700">3,065,850 نسمة</span></div>
+                                        <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-teal-800 h-3 rounded-full" style="width: 100%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-2 border-t border-slate-200 text-center">
+                                <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+                                    <i class="fa-solid fa-image"></i> المصدر: صورة الرسم البياني للتعداد السكاني — صفحة (2)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مصادر البيانات السكانية -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4">
+                            <h4 class="font-extrabold text-blue-900 text-base mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-database text-blue-600"></i> أولاً: المصادر الأساسية (غير منشورة / ميدانية):
+                            </h4>
+                            <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 font-medium">
+                                <li><span class="font-bold text-blue-900">التعداد السكاني</span></li>
+                                <li><span class="font-bold text-blue-900">المسح بالعينة</span></li>
+                                <li><span class="font-bold text-blue-900">التسجيل الحيوي</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4">
+                            <h4 class="font-extrabold text-amber-900 text-base mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-folder-open text-amber-600"></i> ثانياً: المصادر الثانوية (المنشورة):
+                            </h4>
+                            <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 font-medium">
+                                <li><span class="font-bold text-amber-900">التعداد السكاني (نتائجه المنشورة)</span></li>
+                                <li><span class="font-bold text-amber-900">سجلات المدارس</span></li>
+                                <li><span class="font-bold text-amber-900">سجلات المؤسسات الحكومية والأهلية الأخرى (كالمستشفيات)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- جدول مقارنة مصادر البيانات السكانية -->
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="p-3.5 font-bold">المصدر</th>
+                                    <th class="p-3.5 font-bold">تعريفه</th>
+                                    <th class="p-3.5 font-bold">أمثلة عليه</th>
+                                    <th class="p-3.5 font-bold">فوائده (مميزاته)</th>
+                                    <th class="p-3.5 font-bold">سلبياته (عيوبه)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-extrabold text-emerald-800 bg-emerald-50/30">التعداد السكاني</td>
+                                    <td class="p-3.5">العد والإحصاء؛ عملية جمع البيانات والمعلومات بكل تفاصيلها المتعلقة بجميع مفردات مجتمع معين في وقت محدد (الإسناد الزمني).</td>
+                                    <td class="p-3.5">يتم كل 5 أو 10 سنوات:<br>• 1993م: أول تعداد<br>• 2003م: ثاني تعداد<br>• 2010م: ثالث تعداد</td>
+                                    <td class="p-3.5">1. يوفر مخزوناً كبيراً عن السكان في فترة زمنية معينة.<br>2. يساعد أصحاب القرار في الدولة على وضع الخطط التنموية.<br>3. يساعد الباحثين وطلبة العلم في معالجة البيانات ودراستها.</td>
+                                    <td class="p-3.5 text-rose-700 font-medium">1. يستغرق وقتاً وجهداً طويلاً.<br>2. يحتاج إلى تكاليف ونفقات عالية.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-extrabold text-blue-800 bg-blue-50/30">المسح بالعينة</td>
+                                    <td class="p-3.5">عملية جمع البيانات عن عينة ممثلة للمجتمع، وما ينطبق عليها ينطبق على مجموع السكان.</td>
+                                    <td class="p-3.5">1. مسح الخصوبة<br>2. مسح العمالة<br>3. مسح الباحثين عن عمل<br>4. مسح التركيب النوعي</td>
+                                    <td class="p-3.5">1. يوفر الوقت والجهد والنفقات.</td>
+                                    <td class="p-3.5 text-rose-700 font-medium">لا يعطي بيانات دقيقة عن المجتمع بأكمله.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-extrabold text-purple-800 bg-purple-50/30">التسجيل الحيوي</td>
+                                    <td class="p-3.5">يتناول كل الأحداث الحيوية التي تطرأ على الإنسان منذ ولادته وحتى وفاته.</td>
+                                    <td class="p-3.5">1. شهادة الميلاد<br>2. شهادة الزواج<br>3. شهادة الطلاق<br>4. شهادة الوفاة</td>
+                                    <td class="p-3.5">يستفاد منه في توفير الوثائق الرسمية (الشهادات) للإنسان طوال حياته منذ الولادة وحتى الوفاة.</td>
+                                    <td class="p-3.5 text-rose-700 font-medium">التسجيل الخاطئ أحياناً للجنس (ذكر / أنثى) أو عدم التبليغ الدقيق.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- حل نشاط (5) ص 14 بالكتاب (ص 3 بالملخص) -->
+                    <div class="bg-slate-100 rounded-2xl p-4 border border-slate-200">
+                        <h5 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-emerald-600"></i> حل نشاط (5) صفحة 14 بالكتاب المدرسي (ملخص ص 3):
+                        </h5>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong>١.</strong> يزيد مستوى استهلاك خدمات الماء والكهرباء عند زيادة السكان. &nbsp;|&nbsp;
+                            <strong>٢.</strong> يحدث ضغط على المستشفيات ومراكز الصحة والمدارس والطرق، مما يتطلب وضع خطط لمواجهة الزيادة. &nbsp;|&nbsp;
+                            <strong>٣.</strong> نعتمد في ذلك على <strong>سجلات المستشفيات والمدارس</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الدرس الرابع: النمو السكاني والكثافة السكانية -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center font-black text-sm">٤</span>
+                        الدرس الرابع: النمو السكاني والكثافة السكانية
+                    </h3>
+                    <span class="text-xs bg-slate-700 text-amber-300 px-3 py-1 rounded-full font-bold">صفحة 17 - 30</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- القسم الأول: النمو السكاني -->
+                    <div class="border-b border-slate-200 pb-6 space-y-4">
+                        <h4 class="text-lg font-extrabold text-emerald-800 border-r-4 border-emerald-600 pr-3">أولاً: النمو السكاني</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-emerald-900 text-sm mb-1">مفهوم النمو السكاني:</h5>
+                                <p class="text-sm text-slate-700">زيادة أعداد السكان من سنة لأخرى نتيجة زيادة المواليد وانخفاض الوفيات والهجرة.</p>
+                                <div class="mt-3 pt-2 border-t border-emerald-200 flex justify-between text-xs font-bold">
+                                    <span class="bg-white px-2.5 py-1 rounded-lg text-emerald-800 border border-emerald-200">الدول النامية: (1.7%)</span>
+                                    <span class="bg-white px-2.5 py-1 rounded-lg text-blue-800 border border-blue-200">الدول المتقدمة: (1%)</span>
+                                </div>
+                            </div>
+                            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-amber-900 text-sm mb-1">أسباب النمو السكاني وملاحظة هامة:</h5>
+                                <p class="text-sm text-slate-700">١. <strong>الزيادة الطبيعية:</strong> زيادة عدد المواليد وانخفاض عدد الوفيات.<br>٢. <strong>صافي الهجرة:</strong> الفرق بين الهجرة الخارجية والهجرة الداخلية.</p>
+                                <p class="text-xs font-bold text-rose-700 bg-rose-100/80 p-2 rounded-xl mt-2">
+                                    <i class="fa-solid fa-circle-exclamation"></i> ملاحظة: لا تدخل الهجرة في حساب النمو السكاني العالمي لأنها لا تؤثر في المجموع الكلي لسكان العالم (عملية انتقال داخل نفس الكوكب).
+                                </p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <h5 class="font-extrabold text-slate-900 text-sm mb-1">الشكل (5): النمو السكاني في العالم (1830م - 2005م)</h5>
+                                    <p class="text-xs text-slate-600 leading-relaxed">يوضح الرسم البياني في الملخص قفزة هائلة في سكان العالم؛ من أقل من مليار نسمة عام 1830م إلى أكثر من 6 مليارات نسمة عام 2005م.</p>
+                                </div>
+                                <div class="mt-3 text-center space-y-1">
+                                    <span class="block text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">
+                                        <i class="fa-solid fa-image"></i> خريطة ومخطط النمو السكاني — صفحة (17)
+                                    </span>
+                                    <span class="block text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">
+                                        <i class="fa-solid fa-chart-column"></i> الشكل (5) النمو السكاني العالمي — صفحة (18)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القوانين الحسابية للنمو السكاني -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5">
+                            <h5 class="text-sm font-extrabold text-amber-400 mb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-calculator ml-1"></i> القوانين الحسابية لمقاييس النمو السكاني:</span>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">توضيح بالصور صفحة (19)</span>
+                            </h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-center">
+                                <div class="bg-slate-800/90 border border-slate-700 p-3.5 rounded-xl">
+                                    <span class="text-xs text-emerald-400 font-bold block mb-1">١. الزيادة الطبيعية</span>
+                                    <p class="text-sm font-extrabold">عدد المواليد − عدد الوفيات</p>
+                                </div>
+                                <div class="bg-slate-800/90 border border-slate-700 p-3.5 rounded-xl">
+                                    <span class="text-xs text-amber-400 font-bold block mb-1">٢. معدل النمو السكاني (%)</span>
+                                    <p class="text-xs sm:text-sm font-extrabold">[(الزيادة الطبيعية + صافي الهجرة) ÷ متوسط عدد السكان] × 100</p>
+                                </div>
+                                <div class="bg-slate-800/90 border border-slate-700 p-3.5 rounded-xl">
+                                    <span class="text-xs text-sky-400 font-bold block mb-1">٣. معدل المواليد الخام (في الألف)</span>
+                                    <p class="text-xs sm:text-sm font-extrabold">(عدد المواليد الأحياء في سنة معينة ÷ عدد السكان) × 1000</p>
+                                </div>
+                                <div class="bg-slate-800/90 border border-slate-700 p-3.5 rounded-xl">
+                                    <span class="text-xs text-rose-400 font-bold block mb-1">٤. معدل الوفيات الخام (في الألف)</span>
+                                    <p class="text-xs sm:text-sm font-extrabold">(عدد الوفيات في سنة معينة ÷ عدد السكان) × 1000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- عللي + العوامل المؤثرة في المواليد والوفيات -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-rose-900 text-sm mb-2">عللي: يمثل النمو السكاني تحدياً مهماً للعالم خاصة للدول النامية (ص 18):</h5>
+                                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                    <li>زيادة النمو السكاني في تلك الدول بصورة تفوق معدلات التنمية الاقتصادية بها.</li>
+                                    <li>صعوبة توفير الخدمات والاحتياجات الضرورية لسكان تلك الدول خاصة الغذاء.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-blue-900 text-sm mb-2">تباين معدلات المواليد والوفيات بين المجتمعات (ص 19):</h5>
+                                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                    <li><strong>ترتفع المواليد:</strong> في المجتمعات الزراعية (للحاجة للأيدي العاملة) والزواج المبكر.</li>
+                                    <li><strong>تنخفض المواليد:</strong> في المجتمعات الصناعية (لاعتمادها على الآلة).</li>
+                                    <li><strong>ترتفع الوفيات:</strong> بسبب الأمراض، الحروب، الكوارث، الحوادث، وتزيد في الدول الفقيرة وفئة الذكور وكبار وصغار السن.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الثاني: الكثافة السكانية -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-extrabold text-emerald-800 border-r-4 border-emerald-600 pr-3">ثانياً: الكثافة السكانية (ص 22 - 30)</h4>
+                        <p class="text-sm text-slate-700 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200">
+                            <strong class="text-emerald-900">تعريف الكثافة السكانية:</strong> العلاقة بين عدد السكان والمساحة الأرضية التي يعيشون عليها (نسمة / كم²).
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <!-- أساليب حساب الكثافة -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-slate-900 text-sm mb-2.5">١. أساليب حساب الكثافة السكانية:</h5>
+                                <div class="space-y-2.5 text-xs sm:text-sm">
+                                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                        <span class="font-extrabold text-emerald-700 block">أ) الكثافة الحسابية العامة:</span>
+                                        قسمة عدد سكان الدولة أو الإقليم على المساحة الكلية للدولة أو الإقليم (مثل السلطنة: 7.5 نسمة/كم²).
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                        <span class="font-extrabold text-blue-700 block">ب) الكثافة الوظيفية (الفيزيولوجية):</span>
+                                        قسمة عدد السكان على مساحة المنطقة المعمورة التي يعيشون عليها فعلياً (كالوادي والدلتا في مصر).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- تصنيف الكثافة -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-slate-900 text-sm mb-2.5">٢. أنواع ومستويات الكثافة (نسمة/كم²):</h5>
+                                <div class="space-y-1.5 text-xs font-bold">
+                                    <div class="flex justify-between bg-rose-100 text-rose-900 px-3 py-1.5 rounded-lg"><span>كثافة مرتفعة جداً</span><span>أكثر من 800 (مثل البحرين 981)</span></div>
+                                    <div class="flex justify-between bg-orange-100 text-orange-900 px-3 py-1.5 rounded-lg"><span>كثافة مرتفعة</span><span>60 - 100 (مثل مصر 70.7، سوريا 92.6)</span></div>
+                                    <div class="flex justify-between bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg"><span>كثافة متوسطة</span><span>40 - 60 (مثل العراق 54.7)</span></div>
+                                    <div class="flex justify-between bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-lg"><span>كثافة منخفضة</span><span>20 - 40</span></div>
+                                    <div class="flex justify-between bg-sky-100 text-sky-900 px-3 py-1.5 rounded-lg"><span>كثافة منخفضة جداً</span><span>أقل من 20 (مثل عُمان 7.5)</span></div>
+                                </div>
+                            </div>
+
+                            <!-- العوامل المؤثرة -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <h5 class="font-extrabold text-slate-900 text-sm mb-2.5">٣. العوامل المؤثرة في الكثافة السكانية:</h5>
+                                <div class="space-y-2 text-xs sm:text-sm">
+                                    <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                        <span class="font-extrabold text-emerald-800">أ. العوامل الطبيعية:</span>
+                                        <p class="text-slate-600 mt-0.5">١. <strong>التضاريس:</strong> يتركزون في السهول ويقلون في الجبال والصحاري (مثل أستراليا).<br>٢. <strong>المناخ:</strong> يفضلون المعتدل ويبتعدون عن الجليد (مثل سيبيريا شمال روسيا وكندا).<br>٣. <strong>المسطحات المائية</strong> و ٤. <strong>الموارد الطبيعية</strong> (النفط والمعادن).</p>
+                                    </div>
+                                    <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                        <span class="font-extrabold text-blue-800">ب. العوامل البشرية:</span>
+                                        <p class="text-slate-600 mt-0.5">١. الأنشطة الاقتصادية (الصناعة مثل أمريكا) &nbsp; ٢. الهجرة &nbsp; ٣. وسائل النقل.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- توثيق خرائط الدرس الرابع -->
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-amber-900 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-amber-600"></i> توثيق الخرائط والصور في الدرس الرابع (حسب صفحات الملخص):
+                            </h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold text-slate-800">
+                                <div class="bg-white p-3 rounded-xl border border-amber-200 shadow-sm">
+                                    <span class="text-amber-700 block mb-1"><i class="fa-solid fa-image"></i> خريطة توزيع الكثافة السكانية في مصر — صفحة (27)</span>
+                                    <span class="text-slate-600 font-normal">توضح تركز 98.2% من السكان في الوادي والدلتا ومنخفض الفيوم (أقل من 5% من المساحة)، بينما المحافظات الصحراوية 95% من المساحة وبها 1.8% من السكان.</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-amber-200 shadow-sm">
+                                    <span class="text-amber-700 block mb-1"><i class="fa-solid fa-image"></i> خريطة الوطن العربي الصماء — صفحة (28)</span>
+                                    <span class="text-slate-600 font-normal">مرفقة بنشاط (8) لتحديد الدول العربية (عُمان، مصر، البحرين، سوريا، فلسطين، العراق، تونس، الكويت، لبنان).</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-amber-200 shadow-sm">
+                                    <span class="text-amber-700 block mb-1"><i class="fa-solid fa-image"></i> خريطة الكثافة السكانية للعالم العربي والإسلامي — صفحة (30)</span>
+                                    <span class="text-slate-600 font-normal">توضح تباين الكثافة السكانية بين الدول الإسلامية (أكثر من 150 نسمة/كم² في بنجلاديش وإندونيسيا ومصر ونيجيريا، وأقل من 30 في الدول الصحراوية).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الوحدة الثانية: العمانيون في شرقي أفريقيا (الدرس 1 و 2) -->
+        <!-- ========================================================= -->
+        <section id="unit2" class="tab-content space-y-8">
+            <div class="bg-gradient-to-l from-amber-800 to-orange-700 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">الوحدة الثانية</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">العمانيون في شرقي أفريقيا</h2>
+                    <p class="text-sm text-amber-100 mt-1">تشمل: الدرس الأول (العمانيون في شرقي أفريقيا) والدرس الثاني (الملامح الحضارية للتواجد العماني)</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center shrink-0">
+                    <span class="block text-xs text-amber-200">الصفحات في الملخص</span>
+                    <span class="text-lg font-extrabold">ص 31 - 55</span>
+                </div>
+            </div>
+
+            <!-- الدرس الأول: العمانيون في شرقي أفريقيا -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center font-black text-sm">١</span>
+                        الدرس الأول: العمانيون في شرقي أفريقيا
+                    </h3>
+                    <span class="text-xs bg-slate-700 text-amber-300 px-3 py-1 rounded-full font-bold">صفحة 31 - 41</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- البدايات التاريخية والهجرات -->
+                    <div>
+                        <h4 class="text-base font-extrabold text-amber-900 mb-3 border-r-4 border-amber-600 pr-3">أولاً: البدايات التاريخية وأهم الهجرات إلى شرقي أفريقيا (ص 31):</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                                <span class="text-xs font-extrabold bg-amber-600 text-white px-3 py-1 rounded-full">القرن 1 هـ / 7 م</span>
+                                <h5 class="font-extrabold text-slate-900 mt-2">هجرة أولاد الجلندى من عُمان</h5>
+                                <p class="text-xs text-slate-600 mt-1">أولى الهجرات العربية المنظمة إلى ساحل شرقي أفريقيا.</p>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                                <span class="text-xs font-extrabold bg-amber-600 text-white px-3 py-1 rounded-full">القرن 4 هـ / 10 م</span>
+                                <h5 class="font-extrabold text-slate-900 mt-2">هجرة أهل الإحساء والشيرازيين</h5>
+                                <p class="text-xs text-slate-600 mt-1">استقروا في الجزر والمدن الساحلية وساهموا في نشر الإسلام.</p>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                                <span class="text-xs font-extrabold bg-amber-600 text-white px-3 py-1 rounded-full">القرن 7 هـ / 13 م</span>
+                                <h5 class="font-extrabold text-slate-900 mt-2">هجرة سليمان بن سليمان بن مظفر النبهاني</h5>
+                                <p class="text-xs text-slate-600 mt-1">عززت الوجود السياسي والاجتماعي العماني هناك.</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 bg-slate-100 p-3.5 rounded-xl text-xs sm:text-sm text-slate-700">
+                            <strong class="text-slate-900">عللي: تركز التجار والمهاجرين في المناطق الساحلية وابتعادهم عن المناطق الداخلية (ص 31):</strong> بسبب قسوة المناخ، الحيوانات المفترسة، الغابات الاستوائية، والجبال الشاهقة.
+                        </div>
+                    </div>
+
+                    <!-- العوامل المؤثرة -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-emerald-900 text-sm mb-1"><i class="fa-solid fa-location-dot ml-1 text-emerald-600"></i> ١. الموقع الجغرافي:</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">ساهم الجوار الجغرافي بين عُمان وشرقي أفريقيا في توجيه العمانيين نشاطهم التجاري إليها ونقل سلعهم الثمينة.</p>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-emerald-900 text-sm mb-1"><i class="fa-solid fa-anchor ml-1 text-emerald-600"></i> ٢. الخبرة الملاحية:</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">ارتباط العمانيين بالبحر أكسبهم خبرة بحرية وملاحية أهّلتهم للقيام بجولاتهم البحرية ونقل تجارتهم عبر المحيط الهندي.</p>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-emerald-900 text-sm mb-1"><i class="fa-solid fa-wind ml-1 text-emerald-600"></i> ٣. حركة الرياح الموسمية:</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">استغل العمانيون الرياح الموسمية؛ فتتجه الرحلة إلى شرقي أفريقيا في شهر <strong>نوفمبر</strong>، وتعود منها في شهر <strong>أبريل</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- تعزيز التواجد العماني (اليعاربة والبوسعيد) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <h4 class="text-base font-extrabold text-slate-900">ثانياً: جهود اليعاربة والبوسعيد لتعزيز التواجد العماني (ص 32 - 33):</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <span class="font-extrabold text-emerald-800 block mb-1.5 text-base">الإمام سلطان بن سيف الأول (اليعاربة):</span>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>حرر مناطق شرقي أفريقيا من البرتغاليين بطلب من أهاليها (بعد سيطرة البوكيرك عام 1501م).</li>
+                                    <li>أصبحت أفريقيا الشرقية تابعة رسمياً لعُمان.</li>
+                                    <li>عيّن ولاة عمانيين لإدارة جزر (زنجبار، بمبا، ممباسا).</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <span class="font-extrabold text-blue-800 block mb-1.5 text-base">الإمام أحمد بن سعيد (البوسعيد):</span>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>عمل على تعزيز الصلات الحضارية وتوحيدها مع ساحل شرقي أفريقيا.</li>
+                                    <li>أعاد الاستقرار والنشاط التجاري للموانئ العمانية والأفريقية.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <span class="font-extrabold text-amber-800 block mb-1.5 text-base">السيد سعيد بن سلطان:</span>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>كوّن دولة ملاحية كبيرة تمتد من سواحل عُمان إلى زنجبار وبمبا (من مقديشو إلى رأس دلجادو).</li>
+                                    <li>اتخذ من <strong>زنجبار عاصمة ثانية له</strong>.</li>
+                                    <li>توفي على ظهر سفينته (فيكتوريا) قرب جزيرة سيشل.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-100/70 border border-amber-300 rounded-xl p-3.5 text-xs sm:text-sm">
+                            <strong class="text-amber-950">أسباب اختيار السيد سعيد بن سلطان لزنجبار عاصمة ثانية (ص 33):</strong> موقعها المتوسط، خصوبة أراضيها، كبر مينائها وصلاحيته للملاحة، طقسها المعتدل، مياهها العذبة، وأكثر الجزر أمناً. <br>
+                            <strong class="text-amber-950">أهدافه في زنجبار:</strong> التنمية الاقتصادية، وتوطيد الأمن والاستقرار، وجعلها مقراً لتجارة مزدهرة.
+                        </div>
+                    </div>
+
+                    <!-- الجيش والأسطول والشخصيات -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 space-y-2">
+                            <h5 class="font-extrabold text-blue-900 text-sm">مكونات الأسطول البحري العماني وقادته (ص 34):</h5>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                <li><strong>الأسطول التجاري:</strong> نقل البضائع ووصلت سفنه إلى (مرسيليا، جنوة، لندن).</li>
+                                <li><strong>الأسطول العسكري:</strong> أقوى أسطول على سواحل المحيط الهندي من رأس الرجاء الصالح إلى اليابان، ويستخدم للتجارة وقت السلم.</li>
+                                <li><strong>السفن الشراعية:</strong> ربطت الشواطئ العمانية بالأفريقية وقت الرياح الموسمية.</li>
+                                <li><strong>أبرز قادة السفن:</strong> السيد حمد بن سليمان البوسعيدي، الشيخ حسن الفارسي، و<strong>الشيخ أحمد بن النعمان الكعبي</strong> (زار نيويورك 1840م على السفينة سلطانة وأجاد الإنجليزية والفرنسية).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+                            <h5 class="font-extrabold text-slate-900 text-sm">شخصيات عمانية بارزة في زنجبار (ص 36):</h5>
+                            <div class="text-xs sm:text-sm space-y-2">
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <strong class="text-emerald-800">السيد سليمان بن حمد بن سعيد البوسعيدي (1782-1873م):</strong> عيّنه السيد سعيد رئيساً للوزراء ووصياً على الحكم في شرقي أفريقيا كلما توجه إلى عُمان.
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <strong class="text-emerald-800">الشيخ محي الدين القحطاني الوائلي (1790-1869م):</strong> أحد المستشارين المقربين من السيد سعيد وابنه ماجد واعتمد عليه في المهام الصعبة.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- توثيق صور وخرائط الدرس الأول الوحدة الثانية -->
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
+                        <h5 class="font-extrabold text-amber-900 text-sm mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-images text-amber-600"></i> توثيق الصور والخرائط في الدرس الأول (الوحدة الثانية):
+                        </h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold text-slate-800">
+                            <div class="bg-white p-3 rounded-xl border border-amber-200">
+                                <span class="text-amber-700 block"><i class="fa-solid fa-image"></i> صور لشخصيات عمانية وملاحين — صفحة (36)</span>
+                                <span class="text-slate-600 font-normal">ترافق التعريف بالسيد سليمان بن حمد والشيخ محي الدين القحطاني.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-amber-200">
+                                <span class="text-amber-700 block"><i class="fa-solid fa-image"></i> خريطة طريق رأس الرجاء الصالح وامتداد الأسطول — صفحة (39)</span>
+                                <span class="text-slate-600 font-normal">توضح امتداد قوة الأسطول العماني من رأس الرجاء الصالح إلى الهند واليابان.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-amber-200">
+                                <span class="text-amber-700 block"><i class="fa-solid fa-image"></i> خريطة الموانئ الأوروبية — صفحة (41)</span>
+                                <span class="text-slate-600 font-normal">توضح الموانئ التي وصلت إليها سفن السيد سعيد بن سلطان في أوروبا: (مرسيليا، لندن، جنوة).</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الدرس الثاني: الملامح الحضارية للتواجد العماني في شرقي أفريقيا -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-900 flex items-center justify-center font-black text-sm">٢</span>
+                        الدرس الثاني: الملامح الحضارية للتواجد العماني في شرقي أفريقيا
+                    </h3>
+                    <span class="text-xs bg-slate-700 text-amber-300 px-3 py-1 rounded-full font-bold">صفحة 42 - 55</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- موقع زنجبار وجزرها -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-emerald-900 text-sm mb-1">موقع زنجبار وأصل تسميتها (ص 43):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">تقع على بعد <strong>35 كم</strong> من الساحل الشرقي لأفريقيا مقابل تنجانيقا، ويبلغ طول الساحل 1500 كم تقريباً. وكلمة زنجبار عربية محرفة أصلها <strong>(بر الزنج)</strong>.</p>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-amber-900 text-sm mb-1">جزيرة زنجبار (أكبرها):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">عاصمة الدولة، تسمى <strong>(بستان أفريقيا الشرقية)</strong>، طولها 85 كم وعرضها 40 كم، أرضها صالحة للزراعة ويقطعها <strong>نهر مويرا</strong>.</p>
+                        </div>
+                        <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-teal-900 text-sm mb-1">جزيرة بمبا:</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">تسمى <strong>(الجزيرة الخضراء)</strong>، طولها 78 كم وعرضها 23 كم، أرضها خصبة جداً وتشتهر بزراعة <strong>القرنفل والنارجيل (جوز الهند)</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- السكان والحرف وجهود السيد سعيد الاقتصادية -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-slate-900 text-sm mb-2">السكان والحرف في زنجبار (ص 44):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700 mb-2">يعيش في زنجبار <strong>500 ألف نسمة</strong> يتكونون من: (المسلمين الشيرازيين، العرب، الأفارقة السكان الأصليين، الهنود، والجماعات الأفريقية القادمة من الداخل).</p>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                <li><strong>الزراعة (الحرفة السائدة):</strong> جوز الهند، الذرة، الأرز، قصب السكر، المانجو، البرتقال، ونجحت زراعة <strong>القرنفل المستورد من جزيرة موريشيوس</strong> فأصبحت زنجبار أول مصدر عالمي له (ولم يزرع في عُمان لعدم مناسبة المناخ).</li>
+                                <li><strong>الصناعة:</strong> استخراج زيت القرنفل، صناعة الحلويات والأدوية. &nbsp;|&nbsp; <strong>صيد السمك</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-blue-900 text-sm mb-2">جهود السيد سعيد بن سلطان الاقتصادية (ص 45 - 46):</h5>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                <li>تأمين طرق تجارة القوافل العربية وتحويل زنجبار لأعظم ميناء في غرب المحيط الهندي.</li>
+                                <li>إدخال زراعة القرنفل من جزيرة موريشيوس.</li>
+                                <li>تطبيق النظام الضريبي المعمول به في مسقط لتنشيط التجارة الخارجية.</li>
+                                <li>استحداث نظام نقدي جديد ليحل محل العملات الأجنبية (الريالات النمساوية والألمانية والإسبانية).</li>
+                                <li>عقد <strong>معاهدة التجارة مع بريطانيا</strong> التي منحت رعايا سلطان مسقط حرية الدخول والإقامة والمتاجرة في الممتلكات البريطانية.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- جدول الطرق الرئيسية لتجارة القوافل العربية -->
+                    <div>
+                        <h4 class="text-base font-extrabold text-emerald-900 mb-2 border-r-4 border-emerald-600 pr-3">الطرق الرئيسية لتجارة القوافل العربية (ص 47):</h4>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-xs sm:text-sm text-right">
+                                <thead class="bg-slate-800 text-white">
+                                    <tr>
+                                        <th class="p-3 font-bold">الطريق</th>
+                                        <th class="p-3 font-bold">امتداده</th>
+                                        <th class="p-3 font-bold">مميزاته / عيوبه</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="p-3 font-extrabold text-rose-800">الطريق الشمالي</td>
+                                        <td class="p-3">من ممباسا وماليندي إلى هضبة البحيرات (المنطقة الشرقية لدولة أوغندا حالياً).</td>
+                                        <td class="p-3">محفوف بالمخاطر بسبب تعرضه لهجمات قبائل الماساي.</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50/40">
+                                        <td class="p-3 font-extrabold text-emerald-800">الطريق الأوسط (الأهم)</td>
+                                        <td class="p-3">من الموانئ المواجهة لزنجبار (تانغة، بنغاني، بغمايو) إلى تابورا وسط تنجانيقا، ثم يتفرع شمالاً لهضبة البحيرات وجنوباً لحوض نهر الكونغو.</td>
+                                        <td class="p-3">زادت أهميته منذ القرن 19م لارتفاع أسعار العاج عالمياً، ويُعد أهم الطرق على الإطلاق لأنه أكثر أمناً وأعلى أرباحاً.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-extrabold text-blue-800">الطريق الجنوبي</td>
+                                        <td class="p-3">من كلوة عبر جنوبي تنجانيقا وشمالي موزمبيق إلى بحيرة نياسا.</td>
+                                        <td class="p-3">تحالفت القبائل المسيطرة عليه مع العمانيين وجلبوا العاج والمنتجات الأفريقية وباعوها للتجار العمانيين.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- السلع المتبادلة والنهضة العلمية والثقافية -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 space-y-2">
+                            <h5 class="font-extrabold text-amber-900 text-sm">السلع التجارية المتبادلة (تتميز بالوفرة والتنوع) (ص 48 - 49):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">
+                                • <strong>السلع الأفريقية:</strong> الذهب (أثمنها)، العاج/أنياب الفيلة (اهتمت به الهند والصين وأوروبا: ألمانيا، هولندا، بريطانيا)، جلود النمور، الحديد، العنبر، الأخشاب الثمينة لصناعة السفن كالأبنوس والصندل والساج (مقديشو وزنجبار).<br>
+                                • <strong>السلع العمانية:</strong> التمور، الفواكه، الحنطة، الشعير، الأرز، الزعفران، اللبان، الرياحين، الورد المجفف، الليمون.<br>
+                                • <strong>السلع الهندية والصينية:</strong> المنسوجات، التوابل، المصنوعات الحديدية والنحاسية والزجاجية.
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                            <h5 class="font-extrabold text-emerald-900 text-sm">النهضة العلمية والصحافة والتسامح (ص 49 - 51):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">
+                                • تأسيس <strong>المطبعة السلطانية</strong> في عهد السلطان برغش بن سعيد (1870-1888م) لنشر الكتب العمانية وتوعية المسلمين.<br>
+                                • ظهور الصحافة لأول مرة في شرقي أفريقيا: <strong>(الفلق، النهضة، الإصلاح)</strong>.<br>
+                                • سادت روح التسامح الديني والمذهبي بين علماء المذهب <strong>الإباضي</strong> وعلماء المذهب <strong>الشافعي</strong>، وأزيلت الأمية وأصبحت زنجبار ملتقى للعلم وطلابه.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- توثيق الصور والخرائط في الدرس الثاني (الوحدة الثانية) -->
+                    <div class="bg-slate-100 border border-slate-300 rounded-2xl p-4">
+                        <h5 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-images text-emerald-700"></i> توثيق الصور والخرائط في الدرس الثاني (الوحدة الثانية):
+                        </h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-bold text-slate-800">
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="text-emerald-700 block"><i class="fa-solid fa-image"></i> خريطة زنجبار وصور القرنفل وجوز الهند — صفحة (43)</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="text-emerald-700 block"><i class="fa-solid fa-image"></i> رسم توضيحي لفئات السكان في زنجبار — صفحة (44)</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="text-emerald-700 block"><i class="fa-solid fa-image"></i> خريطة جزيرة موريشيوس وموقعها بالمحيط الهندي — صفحة (45)</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="text-emerald-700 block"><i class="fa-solid fa-image"></i> خريطة طرق القوافل التجارية العربية في شرقي أفريقيا — صفحة (47)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الوحدة الثالثة: عمان في محيطها الإسلامي والعالمي           -->
+        <!-- ========================================================= -->
+        <section id="unit3" class="tab-content space-y-8">
+            <div class="bg-gradient-to-l from-sky-900 to-indigo-800 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">الوحدة الثالثة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">عُمان في محيطها الإسلامي والعالمي</h2>
+                    <p class="text-sm text-sky-100 mt-1">تشمل: الدرس الأول (عُمان في محيطها الإسلامي) والدرس الثاني (عُمان في محيطها العالمي)</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center shrink-0">
+                    <span class="block text-xs text-sky-200">الصفحات في الملخص</span>
+                    <span class="text-lg font-extrabold">ص 59 - 76</span>
+                </div>
+            </div>
+
+            <!-- الدرس الأول: عمان في محيطها الإسلامي -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500 text-slate-900 flex items-center justify-center font-black text-sm">١</span>
+                        الدرس الأول: عُمان في محيطها الإسلامي
+                    </h3>
+                    <span class="text-xs bg-slate-700 text-amber-300 px-3 py-1 rounded-full font-bold">صفحة 59 - 65</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
+                            <h4 class="font-extrabold text-sky-900 text-base mb-2">موقع عُمان الاستراتيجي وتعريف العالم الإسلامي (ص 59 - 60):</h4>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5">
+                                <li><strong>الموقع:</strong> أقصى الجنوب الشرقي لشبه الجزيرة العربية، وتطل على أهم الطرق التجارية البرية (طريق القوافل) والبحرية (تربط الخليج العربي بالمحيط الهندي عبر مضيق هرمز وبحر عُمان وبحر العرب).</li>
+                                <li><strong>الموقع الفلكي (ص 65):</strong> بين دائرتي عرض (16°40′ - 26°20′ شمالاً) وخطي طول (51°50′ - 59°40′ شرقاً)، وتجاورها: الإمارات، السعودية، اليمن.</li>
+                                <li><strong>العالم الإسلامي:</strong> مجموعة الدول التي يشكل المسلمون فيها أكثر من <strong>50%</strong> من جملة عدد السكان.</li>
+                                <li>دخل أهل عُمان الإسلام طواعية وساهموا في الفتوحات الإسلامية في (العراق، بلاد السند، فارس).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                            <h4 class="font-extrabold text-emerald-900 text-base mb-2">ملامح السياسة الخارجية وأشكال العلاقات العمانية (ص 61 - 62):</h4>
+                            <p class="text-xs font-extrabold text-emerald-800 bg-white px-3 py-1.5 rounded-xl border border-emerald-200 mb-2">
+                                ملامح السياسة الخارجية: ١. حسن الجوار &nbsp; ٢. عدم التدخل في الشؤون الداخلية للدول &nbsp; ٣. اتباع سياسة عدم الانحياز.
+                            </p>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                <li><strong>سياسياً:</strong> التشاور وتبادل الزيارات، إدانة الاحتلال الإسرائيلي، الدعوة لجعل الشرق الأوسط خالياً من أسلحة الدمار الشامل.</li>
+                                <li><strong>اقتصادياً:</strong> التنمية المستدامة، زيادة الاستثمار، نقل التكنولوجيا، الدعوة لإنشاء سوق إسلامية مشتركة.</li>
+                                <li><strong>ثقافياً:</strong> الحوار بين الثقافات وعقد المؤتمرات بالتعاون مع منظمة الإيسيسكو.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- منظمة المؤتمر الإسلامي والمساعدات الإنسانية -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-slate-900 text-sm mb-2">منظمة المؤتمر الإسلامي والمنظمات التابعة لها (ص 62):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700 mb-2">
+                                تأسست عقب حرق المتطرفين اليهود للمسجد الأقصى في <strong>أغسطس 1969م</strong>، وعقد أول قمة إسلامية في <strong>سبتمبر 1969م بالرباط</strong>، وانضمت السلطنة إليها عام <strong>1972م</strong>.
+                            </p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="bg-white p-2 rounded-lg border border-slate-200"><strong>١. الإيسيسكو (مقرها الرباط / المغرب):</strong> متخصصة في ميادين العلوم والثقافة والاتصال.</div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200"><strong>٢. البنك الإسلامي للتنمية:</strong> تقديم المساعدات الإنسانية للدول الفقيرة وإقامة المشاريع التنموية.</div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200"><strong>٣. مجمع الفقه الإسلامي (مقره مكة المكرمة):</strong> دراسة القضايا الفقهية المعاصرة.</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-amber-900 text-sm mb-2">المساعدات الإنسانية العمانية للعالم الإسلامي (ص 63):</h5>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                                <li>مساعدة <strong>الشعب الفلسطيني</strong> (بناء المدارس، تجهيز المستشفيات، تنمية المشاريع الصغيرة، إنشاء صوامع الغلال).</li>
+                                <li>مساعدة شعبي <strong>البوسنة وكوسوفو</strong> (بسبب الاضطهاد والتطهير العرقي)، و<strong>الشعب الأفغاني</strong> ضد الاتحاد السوفيتي.</li>
+                                <li>مساعدة شعوب <strong>شرقي أفريقيا</strong> المسلمة، والدول المتضررة من الأزمات (إيران، تركيا).</li>
+                                <li>مساعدة متضرري <strong>تسونامي (26/12/2004م)</strong> وهي موجة محيطية ضخمة ناتجة عن الزلازل والبراكين ضربت سواحل (إندونيسيا، ماليزيا، سريلانكا، الهند، المالديف، تايلند).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- توثيق الخرائط في الدرس الأول (الوحدة الثالثة) -->
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 text-xs font-bold text-slate-800 flex flex-wrap gap-3 justify-around">
+                        <span><i class="fa-solid fa-image text-sky-700"></i> خريطة موقع سلطنة عُمان في العالم — صفحة (59)</span>
+                        <span><i class="fa-solid fa-image text-sky-700"></i> خريطة العالم الإسلامي السياسية — صفحة (60)</span>
+                        <span><i class="fa-solid fa-image text-sky-700"></i> خريطة الدول التي ضربتها موجة تسونامي — صفحة (64)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الدرس الثاني: عمان في محيطها العالمي -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center font-black text-sm">٢</span>
+                        الدرس الثاني: عُمان في محيطها العالمي
+                    </h3>
+                    <span class="text-xs bg-slate-700 text-amber-300 px-3 py-1 rounded-full font-bold">صفحة 66 - 76</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- رابطة الدول المطلة على المحيط الهندي -->
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                            <h4 class="text-base font-extrabold text-indigo-950">أولاً: رابطة الدول المطلة على المحيط الهندي للتعاون الإقليمي (ص 67 - 68):</h4>
+                            <span class="text-xs font-bold bg-indigo-600 text-white px-3 py-1 rounded-full">عُمان الدولة الخليجية العربية الوحيدة فيها</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="bg-white p-3.5 rounded-xl border border-indigo-200">
+                                <strong class="text-indigo-900 block mb-1">الدول المؤسسة للرابطة:</strong>
+                                سلطنة عُمان، الهند، موريشيوس، جنوب أفريقيا، أستراليا، سنغافورة.
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-indigo-200">
+                                <strong class="text-indigo-900 block mb-1">دور السلطنة في الرابطة:</strong>
+                                استضافت الاجتماع الوزاري بمسقط في <strong>أبريل 2001م</strong>، وتولت رئاسة الرابطة لمدة عامين <strong>(2001 - 2003م)</strong>.
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-indigo-200">
+                                <strong class="text-indigo-900 block mb-1">المميزات التي قدمتها للسلطنة:</strong>
+                                ١. سوق ضخم للمنتجات العمانية (1700 مليون مستهلك).<br>٢. الإفادة من الخبرات العلمية والتقنية.<br>٣. جعل السلطنة مركزاً للخدمات المالية والصيانة.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- منظمة الأمم المتحدة والوكالات التابعة لها -->
+                    <div>
+                        <h4 class="text-base font-extrabold text-slate-900 mb-2 border-r-4 border-sky-600 pr-3">ثانياً: منظمة الأمم المتحدة والمنظمات التابعة لها (ص 69 - 73):</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 bg-slate-100 p-3 rounded-xl mb-3">
+                            تأسست الأمم المتحدة عام <strong>1945م</strong> (بعد اجتماع 50 دولة لتحل محل عصبة الأمم)، وانضمت إليها سلطنة عُمان في <strong>أكتوبر 1971م</strong>، واختيرت ضمن اللجنة التحضيرية للاحتفال بمرور 50 عاماً على نشأتها.
+                        </p>
+
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-xs sm:text-sm text-right">
+                                <thead class="bg-slate-800 text-white">
+                                    <tr>
+                                        <th class="p-3 font-bold">المنظمة</th>
+                                        <th class="p-3 font-bold">المقر والتأسيس</th>
+                                        <th class="p-3 font-bold">أبرز الأهداف</th>
+                                        <th class="p-3 font-bold">علاقة وتعاون السلطنة معها</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="p-3 font-extrabold text-sky-800">اليونسكو (UNESCO)<br><span class="text-xs font-normal text-slate-500">التربية والعلوم والثقافة</span></td>
+                                        <td class="p-3">باريس (فرنسا)<br>1945م</td>
+                                        <td class="p-3">حفظ السلام، تعزيز التفاهم، تنشيط التربية ونشر الثقافة وحفظ المعرفة.</td>
+                                        <td class="p-3">انضمت السلطنة <strong>1972م</strong>؛ تحصل على المعونة الفنية والمالية، وتشارك في 6 مجالس ولجان (الماب، موست، بدتا، الإحصاء، التراث العالمي، المقر).</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 font-extrabold text-emerald-800">الصحة العالمية (WHO)</td>
+                                        <td class="p-3">جنيف (سويسرا)<br>7 أبريل 1948م</td>
+                                        <td class="p-3">تشجيع الأبحاث الطبية، مراقبة تفشي الأمراض كالجدري، حماية مياه الشرب.</td>
+                                        <td class="p-3">التعاون في برامج التحصين والتطعيم (مثل شلل الأطفال) والرعاية الصحية الأولية.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-extrabold text-amber-800">الأغذية والزراعة (الفاو FAO)</td>
+                                        <td class="p-3">روما (إيطاليا)<br>16 أكتوبر 1945م</td>
+                                        <td class="p-3">زيادة مصادر الإنتاج الغذائي، نشر التغذية الصحية، تنمية الزراعة والغابات والأسماك.</td>
+                                        <td class="p-3">التعاون في مشاريع التنمية الزراعية واستزراع الأسماك.</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 font-extrabold text-purple-800">العمل الدولية (ILO)</td>
+                                        <td class="p-3">جنيف (سويسرا)<br>1919م</td>
+                                        <td class="p-3">توفير عمل بأجر مناسب، الضمان الاجتماعي، حماية الأمومة، مكافحة عمالة الأطفال.</td>
+                                        <td class="p-3">تطبيق معايير العمل الدولية وحماية العمال وتوسيع الضمان الاجتماعي.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-extrabold text-rose-800">مجلس الأمن الدولي</td>
+                                        <td class="p-3">نيويورك</td>
+                                        <td class="p-3">حفظ السلام والأمن الدوليين، وحل النزاعات بين الدول.</td>
+                                        <td class="p-3">ترأسته السلطنة مرتين <strong>(1994م و 1995م)</strong>، ومُنح جلالة السلطان جائزة السلام الدولية عام <strong>1998م</strong>.</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 font-extrabold text-teal-800">اليونيسيف (UNICEF)<br><span class="text-xs font-normal text-slate-500">رعاية الطفولة</span></td>
+                                        <td class="p-3">نيويورك<br>1948م</td>
+                                        <td class="p-3">تخفيض وفيات الأمهات والأطفال دون الخامسة، الحد من سوء التغذية، التعليم الأساسي.</td>
+                                        <td class="p-3">اختيرت السلطنة عضواً للمرة الثالثة عامي <strong>1997م و 1998م</strong>، ولها مكتب دائم بالسلطنة.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- جهود البيئة واتفاقية الطفل والعولمة -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-emerald-900 text-sm mb-1">صون البيئة الدولية (ص 72 و 76):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">اختيرت السلطنة ضمن <strong>الدول العشر الأكثر اهتماماً بالبيئة</strong> دولياً، وتم تخصيص <strong>جائزة السلطان قابوس لحماية وصون البيئة عام 1989م</strong> وتُمنح كل عامين عبر برنامج (الماب) التابع لليونسكو.</p>
+                        </div>
+                        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-sky-900 text-sm mb-1">اتفاقية حقوق الطفل 1989م (ص 73):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">تضمن للطفل بقاءه وحمايته ونماءه، وتقوم على <strong>4 محاور</strong>: ١. حقوق العيش والبقاء &nbsp; ٢. حقوق النمو والتطور &nbsp; ٣. حقوق الحماية &nbsp; ٤. حقوق المشاركة.</p>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                            <h5 class="font-extrabold text-amber-900 text-sm mb-1">عُمان والعولمة (ص 74):</h5>
+                            <p class="text-xs sm:text-sm text-slate-700">مواجهة تحديات العولمة بتشريع قوانين الاستثمار، قانون الملكية الفكرية، اتفاقية التجارة الحرة العربية، وتوقيع اتفاقيات مع <strong>روسيا البيضاء (17/3/2004م)</strong> و<strong>الولايات المتحدة (17/7/2004م)</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- توثيق الصور والخرائط في الدرس الثاني (الوحدة الثالثة) -->
+                    <div class="bg-slate-100 border border-slate-300 rounded-2xl p-4">
+                        <h5 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-images text-indigo-700"></i> توثيق الصور والخرائط في الدرس الثاني (الوحدة الثالثة):
+                        </h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-bold text-slate-800">
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200"><span class="text-indigo-700"><i class="fa-solid fa-image"></i> صورة المصافحة حول الكرة الأرضية (التعاون الدولي) — صفحة (66)</span></div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200"><span class="text-indigo-700"><i class="fa-solid fa-image"></i> خريطة الدول المطلة على المحيط الهندي وشعار السلطنة — صفحة (68)</span></div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200"><span class="text-indigo-700"><i class="fa-solid fa-image"></i> خريطة قارة آسيا — صفحة (69)</span></div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200"><span class="text-indigo-700"><i class="fa-solid fa-image"></i> شعار مجلس التعاون لدول الخليج العربية — صفحة (71)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ملحق التواريخ والأحداث التاريخية                           -->
+        <!-- ========================================================= -->
+        <section id="dates" class="tab-content space-y-6">
+            <div class="bg-gradient-to-l from-amber-700 to-yellow-600 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">ملحق المراجعة السريعة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">ملحق التواريخ والأحداث الهامة (للدروس المقررة)</h2>
+                    <p class="text-sm text-amber-100 mt-1">مرتبة زمنياً ومصنفة حسب الوحدات الدراسية لتسهيل الحفظ والمراجعة ليلة الاختبار</p>
+                </div>
+                <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-right">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-4 font-bold w-40">التاريخ / الفترة</th>
+                                <th class="p-4 font-bold">الحدث التاريخي / الجغرافي</th>
+                                <th class="p-4 font-bold w-44">الوحدة والصفحة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">القرن 1 هـ / 7 م</td>
+                                <td class="p-3.5 font-medium">هجرة أولاد الجلندى من عُمان إلى شرقي أفريقيا (أولى الهجرات العربية).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 31، 37)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">القرن 4 هـ / 10 م</td>
+                                <td class="p-3.5 font-medium">هجرة أهل الإحساء والشيرازيين إلى شرقي أفريقيا.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 31)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">القرن 7 هـ / 13 م</td>
+                                <td class="p-3.5 font-medium">هجرة سليمان بن سليمان بن مظفر النبهاني إلى شرقي أفريقيا.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 31)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">1501م</td>
+                                <td class="p-3.5 font-medium">تمكن القائد البرتغالي (ألفونسو دي البوكيرك) من إخضاع مناطق سواحل المحيط الهندي للسيطرة البرتغالية.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 37)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">1782 - 1873م</td>
+                                <td class="p-3.5 font-medium">فترة حياة السيد سليمان بن حمد بن سعيد البوسعيدي (رئيس الوزراء والوصي في زنجبار).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 36)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">1790 - 1869م</td>
+                                <td class="p-3.5 font-medium">فترة حياة الشيخ محي الدين القحطاني الوائلي (مستشار السيد سعيد وابنه ماجد).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 36)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">القرن 19م</td>
+                                <td class="p-3.5 font-medium">ازدياد أهمية الطريق الأوسط لتجارة القوافل العربية بسبب ارتفاع أسعار العاج عالمياً، وقدوم الجماعات الأفريقية للعمل في مزارع القرنفل بزنجبار وبمبا.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 47، 51)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">1830 - 2005م</td>
+                                <td class="p-3.5 font-medium">الفترة الزمنية التي يوضحها الشكل (5) لتطور النمو السكاني المتسارع في العالم.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 1 (ص 18)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">1840م</td>
+                                <td class="p-3.5 font-medium">رحلة الشيخ أحمد بن النعمان الكعبي إلى نيويورك على ظهر السفينة العمانية (سلطانة).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 34، 40)</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="p-3.5 font-black text-amber-800">1870 - 1888م</td>
+                                <td class="p-3.5 font-medium">عهد السلطان برغش بن سعيد الذي تأسست فيه المطبعة السلطانية في زنجبار.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 2 (ص 49)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1919م</td>
+                                <td class="p-3.5 font-medium">تأسيس منظمة العمل الدولية (ILO) ومقرها جنيف بسويسرا.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 72)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1945م</td>
+                                <td class="p-3.5 font-medium">تأسيس منظمة الأمم المتحدة (بعد اجتماع 50 دولة)، وتأسيس منظمة اليونسكو (باريس).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 69، 70)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">16 أكتوبر 1945م</td>
+                                <td class="p-3.5 font-medium">تأسيس منظمة الأمم المتحدة للأغذية والزراعة (الفاو FAO) ومقرها روما بإيطاليا.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 72)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">7 أبريل 1948م</td>
+                                <td class="p-3.5 font-medium">تأسيس منظمة الصحة العالمية (WHO) ومقرها جنيف بسويسرا، وتأسيس اليونيسيف (نيويورك 1948م).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 70، 73)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">أغسطس 1969م</td>
+                                <td class="p-3.5 font-medium">قيام المتطرفين اليهود بحرق المسجد الأقصى المبارك.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 62)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">سبتمبر 1969م</td>
+                                <td class="p-3.5 font-medium">عقد أول قمة إسلامية في الرباط بالمغرب (تأسيس منظمة المؤتمر الإسلامي).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 62)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">أكتوبر 1971م</td>
+                                <td class="p-3.5 font-medium">انضمام سلطنة عُمان إلى منظمة الأمم المتحدة.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 69)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1972م</td>
+                                <td class="p-3.5 font-medium">انضمام سلطنة عُمان إلى منظمة المؤتمر الإسلامي، وإلى منظمة اليونسكو.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 62، 70)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1989م</td>
+                                <td class="p-3.5 font-medium">تخصيص جائزة السلطان قابوس لحماية وصون البيئة (تُمنح كل عامين عبر برنامج الماب)، وإعلان اتفاقية حقوق الطفل العالمية.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 72، 73)</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="p-3.5 font-black text-emerald-800">1993م</td>
+                                <td class="p-3.5 font-medium">إجراء أول تعداد سكاني شامل في سلطنة عُمان (ويُعد سنة الأساس لتعداد 2003م).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 1 (ص 3، 18)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1994م و 1995م</td>
+                                <td class="p-3.5 font-medium">ترؤس سلطنة عُمان لمجلس الأمن الدولي مرتين.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 72)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1997م و 1998م</td>
+                                <td class="p-3.5 font-medium">اختيار سلطنة عُمان عضواً في منظمة اليونيسيف للمرة الثالثة.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 73)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">1998م</td>
+                                <td class="p-3.5 font-medium">منح جلالة السلطان قابوس جائزة السلام الدولية تقديراً لجهوده في إرساء السلام العالمي.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 72)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">أبريل 2001م / (2001-2003م)</td>
+                                <td class="p-3.5 font-medium">استضافة السلطنة الاجتماع الوزاري لرابطة الدول المطلة على المحيط الهندي بمسقط، وتوليها الرئاسة لمدة عامين (2001-2003م).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 67)</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="p-3.5 font-black text-emerald-800">2003م</td>
+                                <td class="p-3.5 font-medium">إجراء ثاني تعداد سكاني في سلطنة عُمان (بلغ عدد السكان 2,213,403 نسمة).</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 1 (ص 2، 3)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">17 مارس 2004م</td>
+                                <td class="p-3.5 font-medium">التوقيع على اتفاقية التعاون الاقتصادي والتفاهم السياسي بين السلطنة وجمهورية روسيا البيضاء.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 74)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">17 يوليو 2004م</td>
+                                <td class="p-3.5 font-medium">التوقيع على اتفاقية تنمية العلاقات التجارية والاستثمارية بين السلطنة والولايات المتحدة الأمريكية.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 74)</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40">
+                                <td class="p-3.5 font-black text-sky-800">26 ديسمبر 2004م</td>
+                                <td class="p-3.5 font-medium">حدوث كارثة موجات تسونامي المدمرة في المحيط الهندي وجنوب شرق آسيا.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 3 (ص 63)</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="p-3.5 font-black text-emerald-800">2010م</td>
+                                <td class="p-3.5 font-medium">إجراء ثالث تعداد سكاني في سلطنة عُمان.</td>
+                                <td class="p-3.5 text-xs font-bold text-slate-500">الوحدة 1 (ص 3)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- معجم التعاريف والمصطلحات بدون نقص                        -->
+        <!-- ========================================================= -->
+        <section id="definitions" class="tab-content space-y-6">
+            <div class="bg-gradient-to-l from-purple-900 to-indigo-900 text-white rounded-3xl p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">بدون أي نقص</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">معجم التعاريف والمفاهيم الشامل</h2>
+                    <p class="text-sm text-purple-100 mt-1">جميع المصطلحات والتعاريف الواردة في الدروس المقررة بصياغة دقيقة ومباشرة</p>
+                </div>
+                <!-- شريط البحث الفوري في التعاريف -->
+                <div class="w-full md:w-72 no-print">
+                    <div class="relative">
+                        <input type="text" id="def-search" onkeyup="filterDefinitions()" placeholder="ابحث عن مصطلح..." class="w-full bg-white/15 border border-white/30 text-white placeholder-purple-200 rounded-xl px-4 py-2.5 pr-10 text-sm focus:outline-none focus:bg-white/25">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-purple-200"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="definitions-grid">
+                <!-- الوحدة الأولى -->
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 2</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">جغرافية السكان</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">أحد فروع علم الجغرافيا، وهو العلم الذي يهتم بدراسة حجم السكان وخصائصهم من حيث البنى العمرية والنوعية والاقتصادية والاجتماعية، ونمو السكان وتوزيعهم.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 3</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">التعداد السكاني</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">العد والإحصاء؛ وهو عملية جمع البيانات والمعلومات بكل تفاصيلها المتعلقة بجميع مفردات مجتمع معين في وقت محدد (الإسناد الزمني).</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 3</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">المسح بالعينة</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">عملية جمع البيانات عن عينة ممثلة للمجتمع، وما ينطبق عليها ينطبق على مجموع السكان.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 3</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">التسجيل الحيوي</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">مصدر يتناول كل الأحداث الحيوية التي تطرأ على الإنسان منذ ولادته وحتى وفاته (مثل شهادات الميلاد والزواج والطلاق والوفاة).</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 17</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">النمو السكاني</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">زيادة أعداد السكان من سنة لأخرى نتيجة زيادة المواليد وانخفاض الوفيات والهجرة.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 18</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">سنة الأساس</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">السنة التي جرى فيها تعداد سابق للتعداد الأخير (مثال: عام 1993م هو سنة الأساس لتعداد 2003م).</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 18</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">الهجرة</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">حركة الأفراد من مكان لآخر سواء كانت الهجرة مؤقتة أم دائمة أم قسرية.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 18</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">صافي الهجرة</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">الفرق بين الهجرة الخارجية والهجرة الداخلية للدولة.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 19</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">معدل المواليد الخام</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">عدد المواليد الأحياء لكل 1000 من السكان في سنة معينة.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 19</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">معدل الوفيات الخام</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">عدد الأشخاص المتوفين لكل 1000 من السكان في سنة معينة.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 22</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">الكثافة السكانية</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">العلاقة بين عدد السكان والمساحة الأرضية التي يعيشون عليها.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 22</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">الكثافة الحسابية العامة</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">ناتج قسمة عدد سكان الدولة أو الإقليم على المساحة الكلية للدولة أو الإقليم.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-400 transition">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">الوحدة 1 • ص 22</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">الكثافة الوظيفية (الفيزيولوجية)</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">ناتج قسمة عدد السكان على مساحة المنطقة الفعلية التي يعيشون عليها (المعمورة).</p>
+                </div>
+
+                <!-- الوحدة الثانية -->
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 transition">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الوحدة 2 • ص 35</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">المجالس السلطانية</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">المجالس التي كان يعقدها السلاطين العمانيون للاطلاع على مشاكل الرعية ولسماع المستشارين فيما يتعلق بمصالح الدولة.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 transition">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الوحدة 2 • ص 37</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">الجوار الجغرافي</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">مصطلح يطلق على الدول التي ترتبط فيما بينها بالموقع والقرب المكاني والامتداد الجغرافي حيث تتقاسم الموقع الجغرافي والحدود السياسية.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 transition">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الوحدة 2 • ص 37</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">دولة ملاحية</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">مصطلح يطلق على الدول التي تتمتع بامتداد بحري تستغله في عمليات النقل والتجارة والصيد.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 transition">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الوحدة 2 • ص 37</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">موقع استراتيجي</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">موقع جغرافي ذو أهمية كبيرة عسكرياً واقتصادياً وتجارياً.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 transition">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الوحدة 2 • ص 43</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">زنجبار (بر الزنج)</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">كلمة عربية محرفة أصلها (بر الزنج)، وتُطلق على الجزيرة وعاصمة الدولة العمانية في شرقي أفريقيا وتُسمى (بستان أفريقيا الشرقية).</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 transition">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الوحدة 2 • ص 52</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">الحرفة السائدة</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">هي الحرفة الرئيسية التي يمارسها غالبية السكان في منطقة ما (مثل الزراعة في زنجبار).</p>
+                </div>
+
+                <!-- الوحدة الثالثة -->
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 transition">
+                    <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full">الوحدة 3 • ص 60</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">العالم الإسلامي</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">مجموعة الدول التي يشكل المسلمون فيها أكثر من 50% من جملة عدد السكان.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 transition">
+                    <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full">الوحدة 3 • ص 63</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">تسونامي</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">مصطلح ياباني يعني (موجة الميناء)، وهي موجة محيطية ضخمة تتكون على هيئة سلسلة واسعة من الأمواج والمد البحري ناتجة عن الزلازل والبراكين.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 transition">
+                    <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full">الوحدة 3 • ص 73</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">اتفاقية حقوق الطفل (1989م)</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">اتفاقية عالمية تم إعلانها عام 1989م تضمن للطفل بقاءه وحمايته ونماءه وتصون حقوقه المدنية والصحية والاجتماعية والثقافية كما تمنع تشرده واستغلاله.</p>
+                </div>
+
+                <div class="def-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 transition">
+                    <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full">الوحدة 3 • ص 74</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-2">العولمة</h3>
+                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">الاندماج في الاقتصاد العالمي والتفاعل مع متغيراته التجارية والتقنية والقانونية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الأسئلة المتوقعة في الاختبار النهائي                       -->
+        <!-- ========================================================= -->
+        <section id="exam" class="tab-content space-y-6">
+            <div class="bg-gradient-to-l from-rose-900 to-red-800 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">تدريبات الاختبار النهائي</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">الأسئلة المتوقعة في الاختبار النهائي مع الإجابات</h2>
+                    <p class="text-sm text-rose-100 mt-1">شاملة لجميع أنماط أسئلة وزارة التربية والتعليم (موضوعية، مسائل حسابية، عللي، قارني، وخرائط)</p>
+                </div>
+                <button onclick="toggleAllAnswers()" class="no-print px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold transition shadow shrink-0">
+                    <i class="fa-solid fa-eye ml-1"></i> إظهار / إخفاء جميع الإجابات
+                </button>
+            </div>
+
+            <!-- القسم 1: الاختيار من متعدد -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900 border-r-4 border-rose-600 pr-3">السؤال الأول: اختر الإجابة الصحيحة من بين البدائل المعطاة:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900 mb-2">١. المصدر السكاني الذي يتناول كل الأحداث التي تطرأ على الإنسان منذ ولادته وحتى وفاته هو:</p>
+                        <p class="text-xs text-slate-600 mb-2">أ) التعداد السكاني &nbsp; ب) المسح بالعينة &nbsp; ج) التسجيل الحيوي &nbsp; د) سجلات المدارس</p>
+                        <div class="exam-answer bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs">الإجابة الصحيحة: ج) التسجيل الحيوي</div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900 mb-2">٢. جزيرة أطلق عليها العمانيون اسم (الجزيرة الخضراء) واشتهرت بزراعة القرنفل والنارجيل:</p>
+                        <p class="text-xs text-slate-600 mb-2">أ) موريشيوس &nbsp; ب) بمبا &nbsp; ج) مدغشقر &nbsp; د) سيشل</p>
+                        <div class="exam-answer bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs">الإجابة الصحيحة: ب) بمبا</div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900 mb-2">٣. القائد العماني الذي زار نيويورك عام 1840م على ظهر السفينة (سلطانة) هو:</p>
+                        <p class="text-xs text-slate-600 mb-2">أ) الشيخ حسن الفارسي &nbsp; ب) السيد حمد بن سليمان &nbsp; ج) الشيخ أحمد بن النعمان الكعبي &nbsp; د) الشيخ محي الدين القحطاني</p>
+                        <div class="exam-answer bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs">الإجابة الصحيحة: ج) الشيخ أحمد بن النعمان الكعبي</div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900 mb-2">٤. أكثر طرق تجارة القوافل العربية أمناً وأعلاها أرباحاً في شرقي أفريقيا هو:</p>
+                        <p class="text-xs text-slate-600 mb-2">أ) الطريق الشمالي &nbsp; ب) الطريق الأوسط &nbsp; ج) الطريق الجنوبي &nbsp; د) طريق رأس الرجاء الصالح</p>
+                        <div class="exam-answer bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs">الإجابة الصحيحة: ب) الطريق الأوسط</div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900 mb-2">٥. المقر الدائم للمنظمة الإسلامية للتربية والعلوم والثقافة (الإيسيسكو) هو مدينة:</p>
+                        <p class="text-xs text-slate-600 mb-2">أ) مكة المكرمة &nbsp; ب) جدة &nbsp; ج) الرباط &nbsp; د) القاهرة</p>
+                        <div class="exam-answer bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs">الإجابة الصحيحة: ج) الرباط (بالمغرب)</div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900 mb-2">٦. العام الذي انضمت فيه سلطنة عُمان إلى منظمة الأمم المتحدة هو:</p>
+                        <p class="text-xs text-slate-600 mb-2">أ) 1969م &nbsp; ب) 1971م &nbsp; ج) 1972م &nbsp; د) 1989م</p>
+                        <div class="exam-answer bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs">الإجابة الصحيحة: ب) أكتوبر 1971م</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم 2: المسائل الحسابية (تطبيق القوانين) -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900 border-r-4 border-emerald-600 pr-3">السؤال الثاني: المسائل الحسابية (تطبيقات السكان والكثافة):</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200 space-y-2">
+                        <p class="font-bold text-slate-900">مسألة (1): إذا بلغ عدد المواليد في دولة ما (60,000 مولود) وعدد الوفيات (20,000 متوفى) وصافي الهجرة (10,000 نسمة)، وكان متوسط عدد السكان (2,500,000 نسمة). احسب: أ) الزيادة الطبيعية. ب) معدل النمو السكاني.</p>
+                        <div class="exam-answer bg-white p-3 rounded-xl border border-emerald-300 text-xs space-y-1">
+                            <p><strong>أ) الزيادة الطبيعية</strong> = عدد المواليد − عدد الوفيات = 60,000 − 20,000 = <strong>40,000 نسمة</strong>.</p>
+                            <p><strong>ب) معدل النمو السكاني</strong> = [(الزيادة الطبيعية + صافي الهجرة) ÷ متوسط السكان] × 100 = [(40,000 + 10,000) ÷ 2,500,000] × 100 = <strong>2%</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200 space-y-2">
+                        <p class="font-bold text-slate-900">مسألة (2): دولة يبلغ عدد سكانها (656,379 نسمة) ومساحتها الكلية (669 كم²). احسب الكثافة السكانية العامة لهذه الدولة، وحدد نوع كثافتها.</p>
+                        <div class="exam-answer bg-white p-3 rounded-xl border border-emerald-300 text-xs space-y-1">
+                            <p><strong>الكثافة السكانية العامة</strong> = عدد السكان ÷ المساحة الكلية = 656,379 ÷ 669 = <strong>981 نسمة / كم²</strong> (دولة البحرين).</p>
+                            <p><strong>نوع الكثافة:</strong> كثافة مرتفعة جداً (لأنها أكثر من 800 نسمة/كم²).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم 3: أسئلة عللي (بم تفسر) -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900 border-r-4 border-amber-500 pr-3">السؤال الثالث: علل لما يأتي (أذكر السبب):</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900">١. لا تدخل الهجرة في حساب النمو السكاني العالمي.</p>
+                        <div class="exam-answer text-emerald-800 font-bold text-xs mt-1.5">الإجابة: لأن الهجرة تكون داخل نفس العالم (عملية انتقال من مكان لآخر) فلا تؤثر في المجموع الكلي لسكان العالم.</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900">٢. اختيار السيد سعيد بن سلطان لجزيرة زنجبار عاصمة ثانية لدولته في شرقي أفريقيا.</p>
+                        <div class="exam-answer text-emerald-800 font-bold text-xs mt-1.5">الإجابة: لموقعها المتوسط، وخصوبة أراضيها، وكبر مينائها وصلاحيته للملاحة، واعتدال طقسها، وعذوبة مياهها، وكونها أكثر الجزر أمناً.</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900">٣. لم يزرع العمانيون شجرة القرنفل في سلطنة عُمان رغم نجاح زراعتها في زنجبار.</p>
+                        <div class="exam-answer text-emerald-800 font-bold text-xs mt-1.5">الإجابة: لعدم تناسب الظروف المناخية في عُمان، حيث يحتاج القرنفل إلى مناخ استوائي حار وممطر طوال العام.</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900">٤. تنخفض الكثافة السكانية بصورة كبيرة في كل من كندا وأستراليا.</p>
+                        <div class="exam-answer text-emerald-800 font-bold text-xs mt-1.5">الإجابة: في كندا بسبب الانخفاض الشديد في درجات الحرارة لوقوعها في المنطقة الباردة الشمالية، وفي أستراليا بسبب اتساع مساحة الصحاري الجافة بها.</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-900">٥. عقد أول قمة إسلامية في الرباط بالمغرب في سبتمبر عام 1969م.</p>
+                        <div class="exam-answer text-emerald-800 font-bold text-xs mt-1.5">الإجابة: رداً على قيام المتطرفين اليهود بحرق المسجد الأقصى المبارك في أغسطس عام 1969م، وتأسيس منظمة المؤتمر الإسلامي.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم 4: أسئلة مقالية ومقارنات -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900 border-r-4 border-sky-600 pr-3">السؤال الرابع: أجب عن الأسئلة المقالية والمقارنات التالية:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-200">
+                        <p class="font-bold text-slate-900 mb-2">١. قارن بين التعداد السكاني والمسح بالعينة من حيث (المميزات والعيوب):</p>
+                        <div class="exam-answer text-xs text-slate-800 bg-white p-3 rounded-xl border border-sky-200 space-y-1">
+                            <p><strong>التعداد السكاني:</strong> مميزاته (يوفر مخزوناً كبيراً ودقيقاً عن السكان يساعد في وضع الخطط التنموية) | عيوبه (يستغرق وقتاً وجهداً طويلاً وتكاليف عالية).</p>
+                            <p><strong>المسح بالعينة:</strong> مميزاته (يوفر الوقت والجهد والنفقات) | عيوبه (لا يعطي بيانات دقيقة وشاملة عن جميع أفراد المجتمع).</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-200">
+                        <p class="font-bold text-slate-900 mb-2">٢. عدد ثلاثاً من النتائج المترتبة على إنشاء المطبعة السلطانية وظهور الصحافة في زنجبار:</p>
+                        <div class="exam-answer text-xs text-slate-800 bg-white p-3 rounded-xl border border-sky-200 space-y-1">
+                            <p>١. النهوض بالحياة العلمية والأدبية ونشر العشرات من الكتب العمانية.<br>٢. توعية المسلمين بأمور دينهم ودنياهم ونشر الثقافة العربية الإسلامية.<br>٣. زيادة تمسك السكان بالعادات والقيم العمانية والهوية العربية، وظهور صحف (الفلق، النهضة، الإصلاح).</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-200">
+                        <p class="font-bold text-slate-900 mb-2">٣. اذكر المبادئ والملامح الأساسية للسياسة الخارجية لسلطنة عُمان:</p>
+                        <div class="exam-answer text-xs text-slate-800 bg-white p-3 rounded-xl border border-sky-200">
+                            ١. حسن الجوار. &nbsp; ٢. عدم التدخل في الشؤون الداخلية للدول. &nbsp; ٣. اتباع سياسة عدم الانحياز. &nbsp; ٤. حل النزاعات بالطرق السلمية واحترام الشرعية الدولية.
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-200">
+                        <p class="font-bold text-slate-900 mb-2">٤. ما الفوائد التي حققتها سلطنة عُمان من انضمامها لرابطة الدول المطلة على المحيط الهندي؟</p>
+                        <div class="exam-answer text-xs text-slate-800 bg-white p-3 rounded-xl border border-sky-200">
+                            ١. وفرت سوقاً ضخماً للمنتجات العمانية (1700 مليون مستهلك).<br>٢. الإفادة من خبرات الدول الأعضاء في المجال العلمي والتقني.<br>٣. جعلت السلطنة مركزاً للخدمات المالية وخدمات الصيانة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (الفوتر) -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm space-y-1">
+            <p class="text-white font-bold">ملخص الدراسات الاجتماعية للصف التاسع الأساسي — الفصل الدراسي الأول (سلطنة عُمان)</p>
+            <p>تم الإعداد بناءً على الدروس المقررة فقط (مع استبعاد الدروس المحذوفة وتوثيق أرقام صفحات الصور والخرائط).</p>
+        </div>
+    </footer>
+
+    <!-- أداة مؤقت بومودورو العائمة للمذاكرة (Pomodoro Timer Widget) -->
+    <div id="pomodoro-widget" class="fixed bottom-4 left-4 z-50 w-80 max-w-[calc(100vw-2rem)] bg-slate-900/95 backdrop-blur-md text-white rounded-3xl shadow-2xl border-2 border-amber-500/70 p-4 transition-all duration-300 no-print">
+        <div class="flex items-center justify-between border-b border-slate-700/80 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-rose-600 flex items-center justify-center text-xs shadow">
+                    <i class="fa-solid fa-stopwatch"></i>
+                </span>
+                <div>
+                    <h4 class="text-sm font-extrabold text-white leading-none">مؤقت بومودورو</h4>
+                    <span id="pomo-status-badge" class="text-[10px] font-bold text-emerald-400">جلسة مذاكرة وتركيز</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span id="pomo-sessions-count" title="عدد الجلسات المكتملة" class="text-[11px] font-extrabold bg-slate-800 text-amber-400 px-2 py-0.5 rounded-full border border-slate-700">0 جلسات</span>
+                <button onclick="togglePomodoroWidget()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs transition" title="تصغير / إخفاء">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- أزرار اختيار الوضع -->
+        <div class="grid grid-cols-3 gap-1.5 mb-3 text-[11px] font-bold">
+            <button onclick="setPomodoroMode('work')" id="mode-work" class="pomo-mode-btn py-1.5 rounded-xl bg-rose-600 text-white shadow transition">
+                مذاكرة (25د)
+            </button>
+            <button onclick="setPomodoroMode('short')" id="mode-short" class="pomo-mode-btn py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                راحة (5د)
+            </button>
+            <button onclick="setPomodoroMode('long')" id="mode-long" class="pomo-mode-btn py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                طويلة (15د)
+            </button>
+        </div>
+
+        <!-- شاشة عرض الوقت وشريط التقدم -->
+        <div class="bg-slate-950/80 rounded-2xl p-3 text-center border border-slate-800 mb-3 relative overflow-hidden">
+            <div id="pomo-display" class="text-4xl font-black tracking-wider text-amber-400 font-mono">25:00</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div id="pomo-progress" class="bg-gradient-to-l from-rose-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم (بدء / إيقاف مؤقت / إعادة ضبط) -->
+        <div class="flex items-center gap-2">
+            <button onclick="togglePomodoroTimer()" id="pomo-start-btn" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition shadow flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-play"></i>
+                <span>بدء المؤقت</span>
+            </button>
+            <button onclick="resetPomodoroTimer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition border border-slate-700" title="إعادة ضبط">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </div>
+
+        <!-- رسالة إشعار داخلية عند انتهاء الجلسة (بديل alert) -->
+        <div id="pomo-notification" class="hidden mt-3 p-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-xs font-bold text-center">
+        </div>
+    </div>
+
+    <!-- السكربت التفاعلي للتنقل والبحث وإخفاء/إظهار الإجابات -->
+    <script>
+        let allVisible = false;
+        let answersVisible = true;
+
+        // متغيرات مؤقت بومودورو
+        const pomoDurations = { work: 25 * 60, short: 5 * 60, long: 15 * 60 };
+        let pomoCurrentMode = 'work';
+        let pomoTimeLeft = pomoDurations.work;
+        let pomoInterval = null;
+        let pomoIsRunning = false;
+        let pomoCompletedSessions = 0;
+
+        function togglePomodoroWidget() {
+            const widget = document.getElementById('pomodoro-widget');
+            widget.classList.toggle('hidden');
+        }
+
+        function setPomodoroMode(mode) {
+            pausePomodoroTimer();
+            pomoCurrentMode = mode;
+            pomoTimeLeft = pomoDurations[mode];
+
+            // تحديث أزرار الوضع
+            document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-600', 'bg-emerald-600', 'bg-sky-600', 'text-white', 'shadow');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById('mode-' + mode);
+            const statusBadge = document.getElementById('pomo-status-badge');
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            activeBtn.classList.add('text-white', 'shadow');
+
+            if (mode === 'work') {
+                activeBtn.classList.add('bg-rose-600');
+                statusBadge.textContent = 'جلسة مذاكرة وتركيز';
+                statusBadge.className = 'text-[10px] font-bold text-rose-400';
+            } else if (mode === 'short') {
+                activeBtn.classList.add('bg-emerald-600');
+                statusBadge.textContent = 'استراحة قصيرة';
+                statusBadge.className = 'text-[10px] font-bold text-emerald-400';
+            } else {
+                activeBtn.classList.add('bg-sky-600');
+                statusBadge.textContent = 'استراحة طويلة';
+                statusBadge.className = 'text-[10px] font-bold text-sky-400';
+            }
+
+            document.getElementById('pomo-notification').classList.add('hidden');
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(pomoTimeLeft / 60);
+            const seconds = pomoTimeLeft % 60;
+            document.getElementById('pomo-display').textContent =
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            const total = pomoDurations[pomoCurrentMode];
+            const percentage = (pomoTimeLeft / total) * 100;
+            document.getElementById('pomo-progress').style.width = `${percentage}%`;
+        }
+
+        function togglePomodoroTimer() {
+            if (pomoIsRunning) {
+                pausePomodoroTimer();
+            } else {
+                startPomodoroTimer();
+            }
+        }
+
+        function startPomodoroTimer() {
+            if (pomoIsRunning) return;
+            pomoIsRunning = true;
+            document.getElementById('pomo-notification').classList.add('hidden');
+
+            const startBtn = document.getElementById('pomo-start-btn');
+            startBtn.innerHTML = '<i class="fa-solid fa-pause"></i><span>إيقاف مؤقت</span>';
+            startBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+            startBtn.classList.add('bg-amber-500', 'hover:bg-amber-400', 'text-slate-900');
+
+            pomoInterval = setInterval(() => {
+                if (pomoTimeLeft > 0) {
+                    pomoTimeLeft--;
+                    updatePomodoroDisplay();
+                } else {
+                    completePomodoroSession();
+                }
+            }, 1000);
+        }
+
+        function pausePomodoroTimer() {
+            pomoIsRunning = false;
+            clearInterval(pomoInterval);
+            const startBtn = document.getElementById('pomo-start-btn');
+            startBtn.innerHTML = '<i class="fa-solid fa-play"></i><span>بدء المؤقت</span>';
+            startBtn.classList.remove('bg-amber-500', 'hover:bg-amber-400', 'text-slate-900');
+            startBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
+        }
+
+        function resetPomodoroTimer() {
+            pausePomodoroTimer();
+            pomoTimeLeft = pomoDurations[pomoCurrentMode];
+            document.getElementById('pomo-notification').classList.add('hidden');
+            updatePomodoroDisplay();
+        }
+
+        function playPomodoroChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const notes = [523.25, 659.25, 783.99]; // نغمة هادئة C5 - E5 - G5
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.18);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.18);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.5);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.18);
+                    osc.stop(ctx.currentTime + i * 0.18 + 0.5);
+                });
+            } catch (e) {
+                // تجاهل في حال حظر الصوت تلقائياً
+            }
+        }
+
+        function completePomodoroSession() {
+            pausePomodoroTimer();
+            playPomodoroChime();
+
+            const notif = document.getElementById('pomo-notification');
+            notif.classList.remove('hidden');
+
+            if (pomoCurrentMode === 'work') {
+                pomoCompletedSessions++;
+                document.getElementById('pomo-sessions-count').textContent = `${pomoCompletedSessions} جلسات`;
+                notif.innerHTML = '<i class="fa-solid fa-circle-check ml-1"></i> أحسنت! انتهت جلسة المذاكرة، خذ استراحة قصيرة الآن.';
+            } else {
+                notif.innerHTML = '<i class="fa-solid fa-bell ml-1"></i> انتهت الاستراحة! مستعد لجلسة مذاكرة جديدة؟';
+            }
+        }
+
+        function switchTab(tabId) {
+            allVisible = false;
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.add('hidden'));
+
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // تحديث حالة الأزرار
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.remove('bg-slate-800/80', 'text-slate-200');
+                    btn.classList.add('bg-amber-500', 'text-slate-900', 'shadow');
+                } else {
+                    btn.classList.remove('bg-amber-500', 'text-slate-900', 'shadow');
+                    btn.classList.add('bg-slate-800/80', 'text-slate-200');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAllSections() {
+            allVisible = true;
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('hidden'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-900', 'shadow');
+                btn.classList.add('bg-slate-800/80', 'text-slate-200');
+            });
+        }
+
+        function filterDefinitions() {
+            const input = document.getElementById('def-search').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.def-card');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleAllAnswers() {
+            answersVisible = !answersVisible;
+            const answers = document.querySelectorAll('.exam-answer');
+            answers.forEach(ans => {
+                if (answersVisible) {
+                    ans.classList.remove('hidden');
+                } else {
+                    ans.classList.add('hidden');
+                }
+            });
+        }
+
+        // تهيئة العرض الافتراضي (عرض الكل لسهولة التصفح والطباعة أو التبديل بين التبويبات)
+        window.onload = function() {
+            showAllSections();
+        };
+    </script>
+</body>
+</html>
